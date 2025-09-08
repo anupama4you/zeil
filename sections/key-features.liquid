@@ -1,0 +1,540 @@
+{%- liquid
+   assign global_heading_size = settings.enable_global_heading_font_size
+   assign global_body_size = settings.enable_global_body_font_size
+   assign global_color = settings.enable_global_color
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .section__key_features {
+    padding: 5px 0;
+  }
+
+  #section-text-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media screen and (max-width: 750px) {
+    #section-text-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+  }
+
+  #section-text-{{ section.id }} .text-col,
+  #section-text-{{ section.id }} .text-col p{
+    font-size: {% if global_body_size %}var(--global-body-text-font-size){% else %}{{ section.settings.body_size }}px{% endif %};
+    line-height: {% if global_body_size %}calc(var(--global-body-text-font-size) + 8px){% else %}{{ section.settings.body_size | plus: 8 }}px{% endif %};
+    color: {% if global_color %}rgb(var(--color-base-text)){% else %}{{ section.settings.body_color }}{% endif %};
+    --color-highlighted-color: {{ section.settings.body_highlighted_color }};
+    font-weight: 500;
+    margin: 0;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+
+  #heading-{{ section.id }}{
+    font-size: {% if global_heading_size %}var(--font-heading-size){% else %}{{ section.settings.heading_size }}px{% endif %};
+    line-height: {% if global_heading_size %}calc(var(--font-heading-size) + 8px){% else %}{{ section.settings.heading_size | plus: 8 }}px{% endif %};
+    color: {% if global_color %}rgb(var(--color-base-heading)){% else %}{{ section.settings.heading_color }}{% endif %};
+  }
+
+  @media(max-width: 786px) {
+    #heading-{{ section.id }}{
+      font-size: {% if global_heading_size %}var(--font-heading-mob-size) !important{% else %}{{ section.settings.heading_mob_size }}px !important{% endif %};
+      line-height: {% if global_heading_size %}calc(var(--font-heading-mob-size) + 8px) !important{% else %}{{ section.settings.heading_mob_size | plus: 8 }}px !important{% endif %};
+    }
+  }
+
+  li .list-image-{{ section.id }} span {
+    color: {{ section.settings.icon_color }};
+  }
+{% endstyle %}
+
+<div class="section__key_features color-{{ section.settings.color_scheme}}">
+  <div 
+    id="section-text-{{ section.id }}"
+    class="main-key-feature page-width"
+  >
+    <div class="main-key-heading">
+      <h2
+        id="heading-{{ section.id }}"
+        class="title"
+        style="--color-highlighted-color: {{ section.settings.heading_lighlighted_color }};"
+      >
+        {{ section.settings.main_headings }}
+      </h2>
+    </div>
+    <div class="main-row">
+      <div class="text-col">
+        <ul>
+          <li class="color-{{ section.settings.card_color_scheme }}" style="{% if section.settings.list_layout_1 == 'column' %}flex-direction: column; text-align: center;{% endif %}">
+            <div class="list-image list-image-{{ section.id }}">
+              {% if section.settings.custom_icon_list-img1 %}
+                <img 
+                  src="{{ section.settings.custom_icon_list-img1 | image_url: width: section.settings.custom_icon1_size }}"
+                  width="{{ section.settings.custom_icon1_size }}"
+                  height="{{ section.settings.custom_icon1_size }}"
+                  alt="{{ section.settings.list_text1 | escape }}"
+                  style="width: {{ section.settings.custom_icon1_size }}px !important"
+                >
+              {% elsif section.settings.icon_list-img1 != blank %}
+                <span class="material-icon material-symbols-outlined notranslate" style="font-size: {{ section.settings.custom_icon1_size }}px !important">
+                  {% assign icon_code_1 = section.settings.icon_list-img1 | strip | downcase | replace: ' ', '_'  %}
+                  {{ '&#x' | append: icon_code_1 | append: ';' }}
+                </span>
+              {% endif %}
+            </div>
+            <p>{{ section.settings.list_text1 }}</p>
+          </li>
+          <li class="color-{{ section.settings.card_color_scheme }}" style="{% if section.settings.list_layout_2 == 'column' %}flex-direction: column; text-align: center;{% endif %}">
+            <div class="list-image list-image-{{ section.id }}">
+              {% if section.settings.custom_icon_list-img2 %}
+                <img 
+                  src="{{ section.settings.custom_icon_list-img2 | image_url: width: section.settings.custom_icon2_size }}"
+                  width="{{ section.settings.custom_icon2_size }}"
+                  height="{{ section.settings.custom_icon2_size }}"
+                  alt="{{ section.settings.list_text2 | escape }}"
+                  style="width: {{ section.settings.custom_icon2_size }}px !important"
+                >
+              {% elsif section.settings.icon_list-img2 != blank %}
+                <span class="material-icon material-symbols-outlined notranslate" style="font-size: {{ section.settings.custom_icon2_size }}px !important">
+                  {% assign icon_code_2 = section.settings.icon_list-img2 | strip | downcase | replace: ' ', '_'  %}
+                  {{ '&#x' | append: icon_code_2 | append: ';' }}
+                </span>
+              {% endif %}
+            </div>
+            <p>{{ section.settings.list_text2 }}</p>
+          </li>
+        </ul>
+      </div>
+      <div
+        class="center-image"
+      >
+        <img 
+          src="{{ section.settings.center_image | img_url: 'master' }}"
+          width="800"
+          height="auto"
+          alt="{{ section.settings.main_headings | escape }}"
+          style="border-radius: 20px; overflow: hidden;"
+        >
+      </div>
+      <div class="text-col">
+        <ul>
+          <li class="color-{{ section.settings.card_color_scheme }}" style="{% if section.settings.list_layout_3 == 'column' %}flex-direction: column; text-align: center;{% endif %}">
+            <div class="list-image list-image-{{ section.id }}">
+              {% if section.settings.custom_icon_list-img3 %}
+                <img 
+                  src="{{ section.settings.custom_icon_list-img3 | image_url: width: section.settings.custom_icon3_size }}"
+                  width="{{ section.settings.custom_icon3_size }}"
+                  height="{{ section.settings.custom_icon3_size }}"
+                  alt="{{ section.settings.list_text3 | escape }}"
+                  style="width: {{ section.settings.custom_icon3_size }}px !important"
+                >
+              {% elsif section.settings.icon_list-img3 != blank %}
+                <span class="material-icon material-symbols-outlined notranslate" style="font-size: {{ section.settings.custom_icon3_size }}px !important">
+                  {% assign icon_code_3 = section.settings.icon_list-img3 | strip | downcase | replace: ' ', '_'  %}
+                  {{ '&#x' | append: icon_code_3 | append: ';' }}
+                </span>
+              {% endif %}
+            </div>
+            <p>{{ section.settings.list_text3 }}</p>
+          </li>
+          <li class="color-{{ section.settings.card_color_scheme }}" style="{% if section.settings.list_layout_4 == 'column' %}flex-direction: column; text-align: center;{% endif %}">
+            <div class="list-image list-image-{{ section.id }}">
+              {% if section.settings.custom_icon_list-img4 %}
+                <img 
+                  src="{{ section.settings.custom_icon_list-img4 | image_url: width: section.settings.custom_icon4_size }}"
+                  width="{{ section.settings.custom_icon4_size }}"
+                  height="{{ section.settings.custom_icon4_size }}"
+                  alt="{{ section.settings.list_text4 | escape }}"
+                  style="width: {{ section.settings.custom_icon4_size }}px !important"
+                >
+              {% elsif section.settings.icon_list-img4 != blank %}
+                <span class="material-icon material-symbols-outlined notranslate" style="font-size: {{ section.settings.custom_icon4_size }}px !important">
+                  {% assign icon_code_4 = section.settings.icon_list-img4 | strip | downcase | replace: ' ', '_'  %}
+                  {{ '&#x' | append: icon_code_4 | append: ';' }}
+                </span>
+              {% endif %}
+            </div>
+            <p>{{ section.settings.list_text4 }}</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product key features",
+  "tag": "section",
+  "class": "section animation-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "main_headings",
+      "default": "Key Features",
+      "label": "Heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "center_image",
+      "label": "Center image"
+    },
+    {
+      "type": "header",
+      "content": "Feature 1"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "list_text1",
+      "label": "Heading",
+      "default": "Talk about your product",
+      "info": "Leave blank to hide "
+    },
+    {
+      "type": "text",
+      "id": "icon_list-img1",
+      "label": "Icon selection",
+      "info": "Note: [View all available icons](https:\/\/fonts.google.com\/icons?icon.set=Material+Symbols&icon.platform=web). You MUST use 'Code point' code to display your desired icon. Its all the way at the bottom right of the page."
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_icon_list-img1",
+      "label": "Custom image"
+    },
+    {
+      "type": "select",
+      "id": "list_layout_1",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "row",
+          "label": "Row"
+        },
+        {
+          "value": "column",
+          "label": "Column"
+        }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "range",
+      "id": "custom_icon1_size",
+      "label": "Icon size",
+      "min": 30,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Feature 2"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "list_text2",
+      "default": "Talk about your product",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "icon_list-img2",
+      "label": "Icon selection",
+      "info": "Note: [View all available icons](https:\/\/fonts.google.com\/icons?icon.set=Material+Symbols&icon.platform=web). You MUST use 'Code point' code to display your desired icon. Its all the way at the bottom right of the page."
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_icon_list-img2",
+      "label": "Custom image"
+    },
+    {
+      "type": "select",
+      "id": "list_layout_2",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "row",
+          "label": "Row"
+        },
+        {
+          "value": "column",
+          "label": "Column"
+        }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "range",
+      "id": "custom_icon2_size",
+      "label": "Icon size",
+      "min": 30,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Feature 3"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "list_text3",
+      "label": "Heading",
+      "default": "Talk about your product"
+    },
+    {
+      "type": "text",
+      "id": "icon_list-img3",
+      "label": "Icon selection",
+      "info": "Note: [View all available icons](https:\/\/fonts.google.com\/icons?icon.set=Material+Symbols&icon.platform=web). You MUST use 'Code point' code to display your desired icon. Its all the way at the bottom right of the page."
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_icon_list-img3",
+      "label": "Custom image"
+    },
+    {
+      "type": "select",
+      "id": "list_layout_3",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "row",
+          "label": "Row"
+        },
+        {
+          "value": "column",
+          "label": "Column"
+        }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "range",
+      "id": "custom_icon3_size",
+      "label": "Icon size",
+      "min": 30,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Feature 4"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "list_text4",
+      "label": "Heading",
+      "default": "Talk about your product"
+    },
+    {
+      "type": "text",
+      "id": "icon_list-img4",
+      "label": "Icon selection",
+      "info": "Note: [View all available icons](https:\/\/fonts.google.com\/icons?icon.set=Material+Symbols&icon.platform=web). You MUST use 'Code point' code to display your desired icon. Its all the way at the bottom right of the page."
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_icon_list-img4",
+      "label": "Custom image"
+    },
+    {
+      "type": "select",
+      "id": "list_layout_4",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "row",
+          "label": "Row"
+        },
+        {
+          "value": "column",
+          "label": "Column"
+        }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "range",
+      "id": "custom_icon4_size",
+      "label": "Icon size",
+      "min": 30,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop heading size",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_mob_size",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile heading size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Body size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Styling"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "heading_lighlighted_color",
+      "label": "Bolded heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "body_highlighted_color",
+      "label": "Bolded body color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "card_color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "accent-3",
+          "label": "t:sections.all.colors.accent_3.label"
+        },
+        {
+          "value": "custom-color-1",
+          "label": "t:sections.all.colors.custom_color_1.label"
+        },
+        {
+          "value": "custom-color-2",
+          "label": "t:sections.all.colors.custom_color_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "accent-2",
+      "label": "Card color scheme"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "accent-3",
+          "label": "t:sections.all.colors.accent_3.label"
+        },
+        {
+          "value": "custom-color-1",
+          "label": "t:sections.all.colors.custom_color_1.label"
+        },
+        {
+          "value": "custom-color-2",
+          "label": "t:sections.all.colors.custom_color_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "accent-1",
+      "label": "Section color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product key features"
+    }
+  ]
+}
+{% endschema %}

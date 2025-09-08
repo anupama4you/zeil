@@ -1,0 +1,316 @@
+{%- liquid
+   assign global_heading_size = settings.enable_global_heading_font_size
+   assign global_body_size = settings.enable_global_body_font_size
+   assign global_color = settings.enable_global_color
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .partner-main {
+    padding: 5px 0;
+  }
+
+  #section__heading-{{ section.id }}{
+    font-size: {% if global_heading_size %}var(--font-heading-size) !important{% else %}{{ section.settings.heading_size }}px !important{% endif %}; 
+    line-height: {% if global_heading_size %}calc(var(--font-heading-size) + 8px) !important{% else %}{{ section.settings.heading_size | plus: 8 }}px !important{% endif %};
+    color: {% if global_color %}rgb(var(--color-base-heading)){% else %}{{ section.settings.heading_color }}{% endif %}; 
+  }
+  .partner-row {
+    padding-top: {{section.settings.padding_top}}px;
+    padding-bottom: {{section.settings.padding_bottom}}px;
+  }
+  @media (max-width: 768px){
+    #section__heading-{{ section.id }}{
+      font-size: {% if global_heading_size %}var(--font-heading-mob-size) !important{% else %}{{ section.settings.heading_mob_size }}px !important{% endif %};
+      line-height: {% if global_heading_size %}calc(var(--font-heading-mob-size) + 8px) !important{% else %}{{ section.settings.heading_mob_size | plus: 8 }}px !important{% endif %};
+    }
+  }
+  li .list-image img {
+    width: {{ section.settings.icon_size }}px !important;
+    height: auto;
+  }
+{% endstyle %}
+
+<div class="partner-main color-{{ section.settings.color_scheme }}">
+  <div class="partner-row">
+    <div class="main-key-heading">
+      <h2
+        id="section__heading-{{ section.id }}"
+        class="title"
+        style="
+          --color-highlighted-color: {{ section.settings.heading_highlighted_color }};
+        "
+      >
+        {{ section.settings.main_headings }}
+      </h2>
+    </div>
+    <ul>
+      {% if section.settings.num_images_to_display > 0 %}
+        <li>
+          <div class="list-image">
+            {% if section.settings.icon_list-img1 %}
+              <img src="{{ section.settings.icon_list-img1 | img_url: 'master' }}">
+            {% else %}
+              <img src="{{ 'atlas_logo_1248_x_512.png' | asset_url }}" alt="Default image">
+            {% endif %}
+          </div>
+        </li>
+      {% endif %}
+
+      {% if section.settings.num_images_to_display > 1 %}
+        <li>
+          <div class="list-image">
+            {% if section.settings.icon_list-img2 %}
+              <img src="{{ section.settings.icon_list-img2 | img_url: 'master' }}">
+            {% else %}
+              <img src="{{ 'atlas_logo_1248_x_512.png' | asset_url }}" alt="Default image">
+            {% endif %}
+          </div>
+        </li>
+      {% endif %}
+
+      {% if section.settings.num_images_to_display > 2 %}
+        <li>
+          <div class="list-image">
+            {% if section.settings.icon_list-img3 %}
+              <img src="{{ section.settings.icon_list-img3 | img_url: 'master' }}">
+            {% else %}
+              <img src="{{ 'atlas_logo_1248_x_512.png' | asset_url }}" alt="Default image">
+            {% endif %}
+          </div>
+        </li>
+      {% endif %}
+
+      {% if section.settings.num_images_to_display > 3 %}
+        <li>
+          <div class="list-image">
+            {% if section.settings.icon_list-img4 %}
+              <img src="{{ section.settings.icon_list-img4 | img_url: 'master' }}">
+            {% else %}
+              <img src="{{ 'atlas_logo_1248_x_512.png' | asset_url }}" alt="Default image">
+            {% endif %}
+          </div>
+        </li>
+      {% endif %}
+
+      {% if section.settings.num_images_to_display > 4 %}
+        <li>
+          <div class="list-image">
+            {% if section.settings.icon_list-img5 %}
+              <img src="{{ section.settings.icon_list-img5 | img_url: 'master' }}">
+            {% else %}
+              <img src="{{ 'atlas_logo_1248_x_512.png' | asset_url }}" alt="Default image">
+            {% endif %}
+          </div>
+        </li>
+      {% endif %}
+
+      {% if section.settings.num_images_to_display > 5 %}
+        <li>
+          <div class="list-image">
+            {% if section.settings.icon_list-img6 %}
+              <img src="{{ section.settings.icon_list-img6 | img_url: 'master' }}">
+            {% else %}
+              <img src="{{ 'atlas_logo_1248_x_512.png' | asset_url }}" alt="Default image">
+            {% endif %}
+          </div>
+        </li>
+      {% endif %}
+
+      {% if section.settings.num_images_to_display > 6 %}
+        <li>
+          <div class="list-image">
+            {% if section.settings.icon_list-img7 %}
+              <img src="{{ section.settings.icon_list-img7 | img_url: 'master' }}">
+            {% else %}
+              <img src="{{ 'atlas_logo_1248_x_512.png' | asset_url }}" alt="Default image">
+            {% endif %}
+          </div>
+        </li>
+      {% endif %}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured partners",
+  "class": "section animation-section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "main_headings",
+      "default": "Our partners",
+      "label": "Heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_list-img1",
+      "label": "Icon 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_list-img2",
+      "label": "Icon 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_list-img3",
+      "label": "Icon 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_list-img4",
+      "label": "Icon 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_list-img5",
+      "label": "Icon 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_list-img6",
+      "label": "Icon 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_list-img7",
+      "label": "Icon 7"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop font size",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_mob_size",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile font size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "num_images_to_display",
+      "min": 1,
+      "max": 7,
+      "step": 1,
+      "label": "Display count",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "icon_size",
+      "label": "Icon size",
+      "options": [
+        {
+          "value": "150",
+          "label": "Small"
+        },
+        {
+          "value": "250",
+          "label": "Medium"
+        },
+        {
+          "value": "350",
+          "label": "Large"
+        }
+      ],
+      "default": "250"
+    },
+    {
+      "type": "header",
+      "content": "Styling"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#383838"
+    },
+    {
+      "type": "color",
+      "id": "heading_highlighted_color",
+      "label": "Bolded heading color",
+      "default": "#383838"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "accent-3",
+          "label": "t:sections.all.colors.accent_3.label"
+        },
+        {
+          "value": "custom-color-1",
+          "label": "t:sections.all.colors.custom_color_1.label"
+        },
+        {
+          "value": "custom-color-2",
+          "label": "t:sections.all.colors.custom_color_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "accent-1",
+      "label": "Section color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured partners"
+    }
+  ]
+}
+{% endschema %}

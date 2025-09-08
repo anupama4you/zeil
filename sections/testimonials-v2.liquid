@@ -1,0 +1,340 @@
+{{ 'component-reviews.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign columns_mobile_int = 1
+  assign show_mobile_slider = false
+  if section.blocks.size > columns_mobile_int
+    assign show_mobile_slider = true
+  endif
+-%}
+<div class="testi-main">
+  <div class="multicolumn color-{{ section.settings.color_scheme }} gradient{% unless section.settings.background_style == 'none' and false or settings.text_boxes_shadow_opacity > 0 %} background-{{ section.settings.background_style }}{% endunless %}{% if section.settings.title == blank %} no-heading{% endif %}">
+    <div class="page-width section-{{ section.id }}-padding isolate">
+      {%- unless section.settings.title == blank -%}
+        <div class="title-wrapper-with-link title-wrapper--self-padded-mobile title-wrapper--no-top-margin{% if section.settings.text != blank %} multicolumn-title-with-text{% endif %}">
+          <h2 style="color: {{ section.settings.Headings_color }}" class="title {{ section.settings.heading_size }}">
+            {{ section.settings.title | escape }}
+          </h2>
+          {%- if section.settings.button_label != blank and show_mobile_slider -%}
+            <a href="{{ section.settings.button_link }}" class="link underlined-link large-up-hide">
+              {{- section.settings.button_label | escape -}}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endunless -%}
+      {% if section.settings.text != blank %}
+        <div class="multicolumn-text">
+          {{ section.settings.text }}
+        </div>
+      {% endif %}
+
+      <div class="review-cards">
+        {%- for block in section.blocks -%}
+          {% assign rating_float = block.settings.product_rating | plus: 0.0 %}
+          {% assign rating_float = rating_float | divided_by: 1.0 %}
+          {% capture rating_float_rounded %}{{ rating_float | round: 2 }}{% endcapture %}
+          {% assign rating_float_final = rating_float_rounded | replace: ',', '.' %}
+
+          {% assign rating_percentage = rating_float_final | divided_by: 5 | times: 100 %}
+
+          <style>
+            #review-description-{{ block.id }} p{
+              color: {{ block.settings.text_color }};
+              font-size: {{ block.settings.text_size }}px
+            }
+            #review-{{ block.id }} .stars-inner::before{
+              color: rgb(var(--color-base-{{ block.settings.stars_scheme }}))!important;
+            }
+          </style>
+
+          <div id="review-{{ block.id }}" class="review-card-row">
+            <div class="review-card-body color-{{ block.settings.color_scheme }}">
+              <div class="review-card-review">
+                <div class="review-card-components">
+                  <img
+                    src="{{ 'review-quote.svg' | asset_url }}"
+                    class="review-card-component-quote"
+                    loading="lazy"
+                    alt="Review Quote"
+                  >
+                  <div id="review-description-{{ block.id }}" class="review-card-description-container">
+                    <p class="review-card-description">
+                      {{ block.settings.text }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="review-card-user-info">
+                {%- if block.settings.author_avatar != blank -%}
+                  <div class="review-card-user-image-container">
+                    {{
+                      block.settings.author_avatar
+                      | image_url: width: 1420
+                      | image_tag:
+                        loading: 'lazy',
+                        width: 100,
+                        class: 'review-card-user-image',
+                        alt: block.settings.author
+                    }}
+                  </div>
+                {% else %}
+                  {% comment %}<div class="review-card-user-image-container">{% endcomment %}
+                  {% comment %}<img src="{{ 'review-user-image.png' | asset_url }}" class="review-card-user-image" loading="lazy" alt="Review User Avatar" />{% endcomment %}
+                  {% comment %}</div>{% endcomment %}
+                {% endif %}
+                <div class="review-card-user-details">
+                  <div class="review-card-user-name-row">
+                    <div style="color: {{ block.settings.text_color }}" class="review-card-user-name">
+                      {%- if block.settings.author != blank -%}{{ block.settings.author }} {% endif %}
+                    </div>
+                  </div>
+                  {%- if block.settings.author_type != blank -%}
+                    <div class="review-card-user-customer">{{ block.settings.author_type }}</div>
+                  {% endif %}
+                </div>
+                {%- if block.settings.show_stars %}
+                  <div class="review-card-user-rating">
+                    <div class="star-rating">
+                      <div class="stars-outer">
+                        <div class="stars-inner" style="width: {{ rating_percentage }}%"></div>
+                      </div>
+                      <span class="rating">{{ block.settings.product_rating }} / 5</span>
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Testimonials",
+  "class": "section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "What Our Customers Say",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "Headings_color",
+      "label": "Heading Color",
+      "default": "#383838"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        }
+      ],
+      "default": "h0",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "color",
+      "id": "background_colum",
+      "label": "column background",
+      "default": "#F4F1FF"
+    },
+    {
+      "type": "color",
+      "id": "text_colum",
+      "label": "text color",
+      "default": "#383838"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "accent-3",
+          "label": "t:sections.all.colors.accent_3.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "accent-3",
+      "label": "t:sections.all.colors.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial_review",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "review_image",
+          "label": "Main Image"
+        },
+        {
+          "type": "range",
+          "id": "product_rating",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "label": "Product Rating",
+          "default": 5
+        },
+        {
+          "type": "checkbox",
+          "id": "show_stars",
+          "default": true,
+          "label": "Show stars"
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "min": 12,
+          "max": 56,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 14
+        },
+
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Please Modify this review...</p>",
+          "label": "t:sections.multicolumn.blocks.column.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "stars_scheme",
+          "options": [
+            {
+              "value": "accent-1",
+              "label": "t:sections.all.colors.accent_1.label"
+            },
+            {
+              "value": "accent-2",
+              "label": "t:sections.all.colors.accent_2.label"
+            },
+            {
+              "value": "accent-3",
+              "label": "t:sections.all.colors.accent_3.label"
+            },
+            {
+              "value": "inverse",
+              "label": "t:sections.all.colors.inverse.label"
+            }
+          ],
+          "default": "accent-2",
+          "label": "Stars Color Scheme"
+        },
+        {
+          "type": "select",
+          "id": "color_scheme",
+          "options": [
+            {
+              "value": "accent-1",
+              "label": "t:sections.all.colors.accent_1.label"
+            },
+            {
+              "value": "accent-2",
+              "label": "t:sections.all.colors.accent_2.label"
+            },
+            {
+              "value": "accent-3",
+              "label": "t:sections.all.colors.accent_3.label"
+            },
+            {
+              "value": "inverse",
+              "label": "t:sections.all.colors.inverse.label"
+            }
+          ],
+          "default": "accent-3",
+          "label": "t:sections.all.colors.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "author_avatar",
+          "label": "Author avatar"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "default": "Author",
+          "label": "Author"
+        },
+        {
+          "type": "text",
+          "id": "author_type",
+          "default": "Customer",
+          "label": "Author Type"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

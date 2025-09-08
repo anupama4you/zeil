@@ -1,0 +1,1361 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_alignment": "left",
+            "mobile_title_alignment": "left",
+            "font_size": 28,
+            "mobile_font_size": 24,
+            "uppercase_title": false,
+            "title_color": "#000000",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "rating_HWTnKx": {
+          "type": "rating",
+          "settings": {
+            "rating_text": "<p>Excellent 4.8 | 12,319 Customers</p>",
+            "product_rating": 4.8,
+            "rating_alignment": "flex-start",
+            "rating_text_font_size": 12,
+            "rating_text_color": "#000000",
+            "rating_text_highlighted_color": "#000000",
+            "stars_color": "#f3d94f",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "show_description": false,
+            "des_color": "#000000",
+            "bolded_des_color": "#000000",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "text_ALmAKK": {
+          "type": "text",
+          "settings": {
+            "text": "NEW: This year's **Ultimate Hands-Free Convenience**",
+            "font_size": 12,
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "layout": "price_first",
+            "regular_font_size": 22,
+            "font_size": 20,
+            "main_price_color": "#000000",
+            "compare_price_color": "#8e8e8e",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "text_KVYqTW": {
+          "type": "text",
+          "settings": {
+            "text": "Effortlessly access your phone while staying focused and organized.",
+            "font_size": 12,
+            "padding_top": 4,
+            "padding_bottom": 0
+          }
+        },
+        "bullet-point-benefits": {
+          "type": "bullet-point-benefits",
+          "settings": {
+            "point1": "Hands-free convenience while driving",
+            "icon_1": "e86c",
+            "point2": "Strong magnetic grip technology",
+            "icon_2": "e86c",
+            "point3": "Compact and portable design",
+            "icon_3": "e86c",
+            "point4": "360° adjustable viewing angles",
+            "icon_4": "e86c",
+            "point5": "Eliminate distractions effortlessly",
+            "icon_5": "e86c",
+            "point6": "",
+            "icon_6": "",
+            "emoji_size": 20,
+            "display_layout": "row",
+            "column_gap": 8,
+            "emoji_color": "#000000",
+            "text_color": "#000000",
+            "text_highlighted_color": "#000000",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "44f9cdc2-f4bf-466e-87d5-fb765ad4864a": {
+          "type": "variant_picker",
+          "settings": {
+            "enable_color_swatches": true,
+            "picker_type": "dropdown",
+            "custom_swatch_option_name": "Color",
+            "color_swatch_type": "image",
+            "swatch_size": "5rem",
+            "swatch_type": "circle",
+            "variants_custom_color": "#000000",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "074f248d-8d73-4c8f-a97e-d8e82c5be5fc": {
+          "type": "quantity_selector",
+          "settings": {
+            "quantity_text": "Quantity",
+            "show_cart_count": false,
+            "color_scheme": "accent-3",
+            "padding_top": 6,
+            "padding_bottom": 6
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "buy_now_text": "Buy Now",
+            "show_buy_now_button": false,
+            "skip_cart": false,
+            "uppercase_text": false,
+            "bg_color": "#000000",
+            "text_color": "#ffffff",
+            "padding_top": 10,
+            "padding_bottom": 10
+          }
+        },
+        "inventory_ePVkFn": {
+          "type": "inventory",
+          "settings": {
+            "inventory_threshold": 10,
+            "show_inventory_quantity": false,
+            "inventory_status_color": "#000000",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "text_QwxdBm": {
+          "type": "text",
+          "settings": {
+            "text": "<em>Note: You Asked, We Restocked (Again). Limited Supply!</em>",
+            "font_size": 10,
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "estimated_arrival_date": {
+          "type": "estimated_arrival_date",
+          "settings": {
+            "custom_text": "<p>Arrives in 5 days, if you order now</p>",
+            "num_days_for_earliest_arrival": 5,
+            "num_days_for_latest_arrival": 14,
+            "date_format": "monthName_dayNumber",
+            "day_labels": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday",
+            "month_labels": "January, February, March, April, May, June, July, August, September, October, November, December",
+            "display_icon": true,
+            "icon": "e558",
+            "icon_size": 25,
+            "text_color": "#1e1e1e",
+            "font_size": 14,
+            "padding_top": 6,
+            "padding_bottom": 6
+          }
+        },
+        "icon_with_text_CyFfFf": {
+          "type": "icon-with-text",
+          "settings": {
+            "heading_1": "12,319 Five Stars",
+            "icon_1": "f31d",
+            "heading_2": "Easy Returns",
+            "icon_2": "f3a2",
+            "heading_3": "24/7 VIP Support",
+            "icon_3": "f0e2",
+            "layout": "horizontal",
+            "icon_size": "medium",
+            "font_size": 14,
+            "text_color": "#000000",
+            "custom_icon_color": "#000000",
+            "padding_top": 10,
+            "padding_bottom": 10
+          }
+        },
+        "collapsible_tab_TgYBPV": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Description",
+            "content": "<p>Transform your mobile experience with this innovative magnetic holder that securely keeps your phone accessible for hands-free use, making multitasking easier and life more organized.<ul><li>360° adjustable viewing angles</li><li>Powerful suction cup for stability</li><li>Compact and foldable for portability</li><li>Strong magnetic grip for secure hold</li></ul></p>",
+            "collapsible_font_size": 15,
+            "coll_heading_color": "#000000",
+            "coll_heading_highlighted_color": "#000000",
+            "coll_text_color": "#000000",
+            "coll_text_highlighted_color": "#000000",
+            "collapsible_background_color_scheme_open": "accent-1",
+            "collapsible_border_radius": 10,
+            "padding_top": 3,
+            "padding_bottom": 3
+          }
+        },
+        "collapsible_tab_KnRaMB": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Most Common Questions",
+            "content": "<p><b>Question 1:</b> How securely does the magnetic holder keep my phone in place?<br/><b>Answer 1:</b> The magnetic phone holder utilizes advanced magnetic technology that creates a powerful bond, ensuring your device stays securely in place, even during bumpy rides or sudden stops. You can confidently use it for navigation or video calls without worrying about your phone slipping or falling off.<br/><br/><b>Question 2:</b> Will this phone holder fit in my car and can it be used on different surfaces?<br/><b>Answer 2:</b> Absolutely! The robust suction cup base firmly adheres to any flat surface, making it ideal for use in your car, home office, or any smooth surface. Whether you need it on your dashboard or a desk, this holder is versatile and adaptable to various settings.<br/><br/><b>Question 3:</b> Is it portable and easy to store when not in use?<br/><b>Answer 3:</b> Yes! The phone holder features a lightweight and foldable design, allowing it to easily fit into your pocket or bag. You won't have to deal with bulky accessories taking up space—just compact, convenient, and ready whenever you need it.</p>",
+            "collapsible_font_size": 15,
+            "coll_heading_color": "#000000",
+            "coll_heading_highlighted_color": "#000000",
+            "coll_text_color": "#000000",
+            "coll_text_highlighted_color": "#000000",
+            "collapsible_background_color_scheme_open": "accent-1",
+            "collapsible_border_radius": 10,
+            "padding_top": 3,
+            "padding_bottom": 3
+          }
+        },
+        "collapsible_tab_r4cHmp": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Processing & Shipping",
+            "content": "<p>We offer Free Express Shipping on all orders! Please allow 1-2 Business Days for us to process and ship your order. Estimated Arrival Time: 7-12 business days.</p>",
+            "collapsible_font_size": 15,
+            "coll_heading_color": "#000000",
+            "coll_heading_highlighted_color": "#000000",
+            "coll_text_color": "#000000",
+            "coll_text_highlighted_color": "#000000",
+            "collapsible_background_color_scheme_open": "accent-1",
+            "collapsible_border_radius": 10,
+            "padding_top": 3,
+            "padding_bottom": 3
+          }
+        },
+        "reviews_NM8tEB": {
+          "type": "reviews",
+          "settings": {
+            "text_1": "This holder is a lifesaver for hands-free navigation!",
+            "author_1": "Katie B.",
+            "author_location_1": "Los Angeles",
+            "text_2": "Compact design makes it perfect for on-the-go parents!",
+            "author_2": "Sarah K.",
+            "author_location_2": "Los Angeles",
+            "text_3": "Strong magnets keep my phone secure during every drive!",
+            "author_3": "Emily P.",
+            "author_location_3": "Los Angeles",
+            "show_stars": true,
+            "show_verified_text": false,
+            "mini_review_stars_color": "#ffb800",
+            "color_scheme": "accent-1",
+            "padding_top": 10,
+            "padding_bottom": 10
+          }
+        },
+        "sticky_atc_Uaw4AC": {
+          "type": "sticky_atc",
+          "settings": {
+            "button_label": "Add to cart",
+            "display_when": "after_scroll",
+            "show_price_badge": true,
+            "show_variant_selector": true,
+            "show_price": true,
+            "show_compare_at_price": true,
+            "price_size": 20,
+            "comp_price_size": 18,
+            "bold_sticky_atc_text": false,
+            "price_color": "#000000",
+            "compare_price_color": "#000000",
+            "button_color_scheme": "accent-3",
+            "button_text_color": "#ffffff",
+            "color_scheme": "accent-2",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "rating_HWTnKx",
+        "description",
+        "text_ALmAKK",
+        "price",
+        "text_KVYqTW",
+        "bullet-point-benefits",
+        "44f9cdc2-f4bf-466e-87d5-fb765ad4864a",
+        "074f248d-8d73-4c8f-a97e-d8e82c5be5fc",
+        "buy_buttons",
+        "inventory_ePVkFn",
+        "text_QwxdBm",
+        "estimated_arrival_date",
+        "icon_with_text_CyFfFf",
+        "collapsible_tab_TgYBPV",
+        "collapsible_tab_KnRaMB",
+        "collapsible_tab_r4cHmp",
+        "reviews_NM8tEB",
+        "sticky_atc_Uaw4AC"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "gallery_layout": "thumbnail_slider",
+        "media_size": "small",
+        "media_fit": "contain",
+        "mobile_media_height": "large",
+        "mobile_media_ratio": "fill",
+        "mobile_thumbnails": "show",
+        "mobile_thumb_size": "small",
+        "image_zoom": "none",
+        "enable_video_looping": false,
+        "media_badge_position": "top-right",
+        "media_badge_size": "medium",
+        "section_color_scheme": "accent-1",
+        "padding_top": 12,
+        "padding_bottom": 0
+      }
+    },
+    "horizontal_scrolling_text_mgft6H": {
+      "type": "horizontal-scrolling-text",
+      "blocks": {
+        "text_bhKVK4": {
+          "type": "text",
+          "settings": {
+            "title": "Risk-Free Guarantee"
+          }
+        },
+        "text_WjTjtc": {
+          "type": "text",
+          "settings": {
+            "title": "Effortless Hands-Free"
+          }
+        },
+        "text_hfPTxT": {
+          "type": "text",
+          "settings": {
+            "title": "Stay Organized On-the-Go"
+          }
+        },
+        "text_PnmK77": {
+          "type": "text",
+          "settings": {
+            "title": "Peaceful Driving Experience"
+          }
+        }
+      },
+      "block_order": [
+        "text_bhKVK4",
+        "text_WjTjtc",
+        "text_hfPTxT",
+        "text_PnmK77"
+      ],
+      "settings": {
+        "text_size": "2",
+        "text_spacing": 3,
+        "speed": 1,
+        "text_color": "#ffffff",
+        "highlighted_text_color": "#ffffff",
+        "color_scheme": "accent-3",
+        "padding_top": 8,
+        "padding_bottom": 8
+      }
+    },
+    "image_with_text_Yq9V8p": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/S8ab30162fb544f6e93fae5cd853b756fJ_3bc9054f-7ed4-4703-861f-effda993c492.webp",
+        "heading": "Experience Seamless Connectivity, Anytime, Anywhere",
+        "text": "<p>Say goodbye to distractions and enjoy effortless access to your phone while you drive, work, or relax. This is your solution for hands-free convenience in a busy world.<br /><br />✔ <em>Stay connected without distractions</em></p><p>✔ <em>Navigate with confidence and ease</em></p><p>✔<em> Organize your life effortlessly</em></p></p></p>",
+        "layout": "text_first",
+        "height": "adapt",
+        "desktop_content_alignment": "left",
+        "desktop_image_width": "small",
+        "desktop_font_size": 35,
+        "mobile_font_size": 25,
+        "font_size": 16,
+        "heading_color": "#000000",
+        "heading_highlighted_color": "#000000",
+        "body_color": "#000000",
+        "body_highlighted_color": "#000000",
+        "section_color_scheme": "accent-1",
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    },
+    "feature_icons_DUbgp7": {
+      "type": "feature-icons",
+      "blocks": {
+        "column_w6MdWD": {
+          "type": "column",
+          "settings": {
+            "icon": "e174",
+            "title": "",
+            "text": "<p>Stay organized and focused</p>",
+            "custom_icon_size": 40,
+            "icon_heading_font_size": 24,
+            "column_text_size": 16,
+            "custom_icon_color": "#000000",
+            "icon_heading_color": "#000000",
+            "icon_bolded_heading_color": "#000000",
+            "column_text_color": "#000000",
+            "column_text_highlighted_color": "#000000"
+          }
+        },
+        "column_m98emH": {
+          "type": "column",
+          "settings": {
+            "icon": "e174",
+            "title": "",
+            "text": "<p>Hands-free convenience while driving</p>",
+            "custom_icon_size": 40,
+            "icon_heading_font_size": 24,
+            "column_text_size": 16,
+            "custom_icon_color": "#000000",
+            "icon_heading_color": "#000000",
+            "icon_bolded_heading_color": "#000000",
+            "column_text_color": "#000000",
+            "column_text_highlighted_color": "#000000"
+          }
+        },
+        "column_JYmtHe": {
+          "type": "column",
+          "settings": {
+            "icon": "e174",
+            "title": "",
+            "text": "<p>Secure hold for worry-free travel</p>",
+            "custom_icon_size": 40,
+            "icon_heading_font_size": 24,
+            "column_text_size": 16,
+            "custom_icon_color": "#000000",
+            "icon_heading_color": "#000000",
+            "icon_bolded_heading_color": "#000000",
+            "column_text_color": "#000000",
+            "column_text_highlighted_color": "#000000"
+          }
+        },
+        "column_7q4xz8": {
+          "type": "column",
+          "settings": {
+            "icon": "e174",
+            "title": "",
+            "text": "<p>Compact design fits anywhere</p>",
+            "custom_icon_size": 40,
+            "icon_heading_font_size": 24,
+            "column_text_size": 16,
+            "custom_icon_color": "#000000",
+            "icon_heading_color": "#000000",
+            "icon_bolded_heading_color": "#000000",
+            "column_text_color": "#000000",
+            "column_text_highlighted_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "column_w6MdWD",
+        "column_m98emH",
+        "column_JYmtHe",
+        "column_7q4xz8"
+      ],
+      "settings": {
+        "title": "",
+        "text": "",
+        "heading_size": 40,
+        "heading_mob_size": 28,
+        "body_size": 16,
+        "columns_desktop": 4,
+        "padding_horizontal_desktop": 50,
+        "columns_mobile": "2",
+        "icon_size": "medium",
+        "swipe_on_mobile": false,
+        "heading_color": "#000000",
+        "bolded_heading_color": "#000000",
+        "body_color": "#000000",
+        "bolded_body_color": "#000000",
+        "background_style": "none",
+        "card_color_scheme": "accent-2",
+        "color_scheme": "accent-1",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "borders_3WVyHf": {
+      "type": "borders",
+      "settings": {
+        "shape": "curved",
+        "border_size": "60",
+        "flip_horizontal": true,
+        "flip_vertical": false,
+        "shape_color": "base-accent-2",
+        "enable_custom_shape_color": false,
+        "custom_shape_color": "",
+        "background_color": "base-accent-1",
+        "padding_top": 10,
+        "padding_bottom": 10
+      }
+    },
+    "scrolling_images_887gyX": {
+      "type": "scrolling-images",
+      "blocks": {
+        "slide_wN4itM": {
+          "type": "slide",
+          "settings": {
+            "link": ""
+          }
+        },
+        "slide_JNhR9T": {
+          "type": "slide",
+          "settings": {
+            "link": ""
+          }
+        },
+        "slide_QC6nx9": {
+          "type": "slide",
+          "settings": {
+            "link": ""
+          }
+        },
+        "slide_XAq3CC": {
+          "type": "slide",
+          "settings": {
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_wN4itM",
+        "slide_JNhR9T",
+        "slide_QC6nx9",
+        "slide_XAq3CC"
+      ],
+      "settings": {
+        "section_heading": "Stay Connected, Stress Less Every Day!",
+        "font_size": 35,
+        "mobile_font_size": 25,
+        "scrolling_velocity": 2,
+        "slider_gap": 52,
+        "icon_width": 180,
+        "heading_alignment": "center",
+        "slider_direction": "right",
+        "pause_hover": true,
+        "header_color": "#000000",
+        "header_highlighted_color": "#000000",
+        "color_scheme": "accent-2",
+        "padding_top": 24,
+        "padding_bottom": 76
+      }
+    },
+    "rich_text_rPfaL7": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Stay Organized and Connected Effortlessly",
+        "text": "<p>Imagine a life where your phone is always within reach, making every interaction seamless and hassle-free. With this innovative solution, you’ll navigate your day with confidence, focus on what matters, and eliminate distractions.</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_label_2": "",
+        "button_link_2": "",
+        "content_alignment": "center",
+        "heading_font_size": 35,
+        "description_font_size_desktop": 16,
+        "mobile_heading_font_size": 20,
+        "description_font_size_mobile": 16,
+        "heading_color": "#000000",
+        "heading_highlighted_color": "#000000",
+        "body_color": "#302f2f",
+        "body_highlighted_color": "#302f2f",
+        "color_scheme": "accent-2",
+        "padding_top": 24,
+        "padding_bottom": 62
+      }
+    },
+    "multicolumn_6zA7tw": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_tLtir6": {
+          "type": "column",
+          "settings": {
+            "title": "Hands-free convenience while driving",
+            "text": "",
+            "heading_size": 24,
+            "text_size": 16,
+            "link_label": "",
+            "link": "",
+            "heading_color": "#000000",
+            "bolded_heading_color": "#000000",
+            "text_color": "#000000",
+            "bolded_text_color": "#000000"
+          }
+        },
+        "column_zhbcQD": {
+          "type": "column",
+          "settings": {
+            "title": "Strong magnetic hold for peace of mind",
+            "text": "",
+            "heading_size": 24,
+            "text_size": 16,
+            "link_label": "",
+            "link": "",
+            "heading_color": "#000000",
+            "bolded_heading_color": "#000000",
+            "text_color": "#000000",
+            "bolded_text_color": "#000000"
+          }
+        },
+        "column_ak4Kgg": {
+          "type": "column",
+          "settings": {
+            "title": "Compact design fits anywhere easily",
+            "text": "",
+            "heading_size": 24,
+            "text_size": 16,
+            "link_label": "",
+            "link": "",
+            "heading_color": "#000000",
+            "bolded_heading_color": "#000000",
+            "text_color": "#000000",
+            "bolded_text_color": "#000000"
+          }
+        }
+      },
+      "block_order": ["column_tLtir6", "column_zhbcQD", "column_ak4Kgg"],
+      "settings": {
+        "title": "",
+        "button_label": "",
+        "button_link": "",
+        "image_width": "half",
+        "image_ratio": "adapt",
+        "heading_size": 40,
+        "heading_mob_size": 28,
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "remove_navigation": false,
+        "overlay_opacity": 100,
+        "card_bg_color": "#ffffff",
+        "heading_color": "#000000",
+        "bolded_heading_color": "#000000",
+        "color_scheme": "accent-2",
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    },
+    "borders_bwrzjJ": {
+      "type": "borders",
+      "settings": {
+        "shape": "curved",
+        "border_size": "60",
+        "flip_horizontal": false,
+        "flip_vertical": true,
+        "shape_color": "base-accent-2",
+        "enable_custom_shape_color": false,
+        "custom_shape_color": "",
+        "background_color": "base-accent-1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "reasons_P9QeL9": {
+      "type": "reasons",
+      "blocks": {
+        "row_deMrLk": {
+          "type": "row",
+          "settings": {
+            "row_heading": "<p>Achieved Effortless Organization</p>",
+            "row_text": "<p>Discovered newfound organization while accessing their phones hands-free during busy days.</p>",
+            "percentage": 96,
+            "block_heading_size": 20,
+            "block_body_size": 14,
+            "block_heading_color": "#000000",
+            "bolded_block_heading_color": "#000000",
+            "block_body_color": "#000000",
+            "bolded_block_body_color": "#000000"
+          }
+        },
+        "row_eHLVhg": {
+          "type": "row",
+          "settings": {
+            "row_heading": "<p>Enhanced Road Safety</p>",
+            "row_text": "<p>Reported improved safety while using navigation without distractions on the road.</p>",
+            "percentage": 93,
+            "block_heading_size": 20,
+            "block_body_size": 14,
+            "block_heading_color": "#000000",
+            "bolded_block_heading_color": "#000000",
+            "block_body_color": "#000000",
+            "bolded_block_body_color": "#000000"
+          }
+        },
+        "row_NcjtJG": {
+          "type": "row",
+          "settings": {
+            "row_heading": "<p>Simplified Daily Routines</p>",
+            "row_text": "<p>Noted simpler daily rhythms thanks to easy access to important calls and messages.</p>",
+            "percentage": 79,
+            "block_heading_size": 20,
+            "block_body_size": 14,
+            "block_heading_color": "#000000",
+            "bolded_block_heading_color": "#000000",
+            "block_body_color": "#000000",
+            "bolded_block_body_color": "#000000"
+          }
+        },
+        "row_nAmd9h": {
+          "type": "row",
+          "settings": {
+            "row_heading": "<p>Enjoyed Versatile Use</p>",
+            "row_text": "<p>Fell in love with its adaptability at home, work, and on the go.</p>",
+            "percentage": 89,
+            "block_heading_size": 20,
+            "block_body_size": 14,
+            "block_heading_color": "#000000",
+            "bolded_block_heading_color": "#000000",
+            "block_body_color": "#000000",
+            "bolded_block_body_color": "#000000"
+          }
+        }
+      },
+      "block_order": ["row_deMrLk", "row_eHLVhg", "row_NcjtJG", "row_nAmd9h"],
+      "settings": {
+        "heading": "Join Countless Happy Customers",
+        "subheading": "",
+        "caption": "<p><em>Results based on real studies. </em></p>",
+        "button_label": "",
+        "link": "",
+        "layout": "reasons_first",
+        "heading_alignment": "left",
+        "body_alignment": "left",
+        "reasons_heading_size": 35,
+        "reasons_mob_heading_size": 25,
+        "subheading_size": 8,
+        "results_heading_color": "#000000",
+        "bolded_results_heading_color": "#000000",
+        "subheading_color": "#000000",
+        "bolded_subheading_color": "#000000",
+        "progress_bar_bg": "linear-gradient(90deg, rgba(221, 221, 221, 1), rgba(0, 0, 0, 1) 100%)",
+        "percentage_text_color": "#000000",
+        "card_background": "#f8f8f8",
+        "color_scheme": "accent-1",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "feature_icons_FMhHHz": {
+      "type": "feature-icons",
+      "blocks": {
+        "column_CGfRnb": {
+          "type": "column",
+          "settings": {
+            "icon": "",
+            "custom_icon_image": "shopify://shop_images/ChatGPT_Image_Mar_31_2025_01_08_14_PM.png",
+            "title": "",
+            "text": "<p>Worldwide Shipping</p><p></p>",
+            "custom_icon_size": 70,
+            "icon_heading_font_size": 24,
+            "column_text_size": 16,
+            "custom_icon_color": "#000000",
+            "icon_heading_color": "#000000",
+            "icon_bolded_heading_color": "#000000",
+            "column_text_color": "#000000",
+            "column_text_highlighted_color": "#000000"
+          }
+        },
+        "column_wVLFHK": {
+          "type": "column",
+          "settings": {
+            "icon": "",
+            "custom_icon_image": "shopify://shop_images/ChatGPT_Image_Mar_31_2025_01_31_44_PM.png",
+            "title": "",
+            "text": "<p>24/7 Support</p><p></p>",
+            "custom_icon_size": 70,
+            "icon_heading_font_size": 24,
+            "column_text_size": 16,
+            "custom_icon_color": "#000000",
+            "icon_heading_color": "#000000",
+            "icon_bolded_heading_color": "#000000",
+            "column_text_color": "#000000",
+            "column_text_highlighted_color": "#000000"
+          }
+        },
+        "column_EqjGVG": {
+          "type": "column",
+          "settings": {
+            "icon": "",
+            "custom_icon_image": "shopify://shop_images/ChatGPT_Image_Mar_31_2025_01_32_36_PM.png",
+            "title": "",
+            "text": "<p>Verified Quality Only</p><p></p>",
+            "custom_icon_size": 70,
+            "icon_heading_font_size": 24,
+            "column_text_size": 16,
+            "custom_icon_color": "#000000",
+            "icon_heading_color": "#000000",
+            "icon_bolded_heading_color": "#000000",
+            "column_text_color": "#000000",
+            "column_text_highlighted_color": "#000000"
+          }
+        },
+        "column_cnahQ4": {
+          "type": "column",
+          "settings": {
+            "icon": "",
+            "custom_icon_image": "shopify://shop_images/ChatGPT_Image_Mar_31_2025_02_03_31_PM.png",
+            "title": "",
+            "text": "<p>Hassle-free Returns</p><p></p>",
+            "custom_icon_size": 70,
+            "icon_heading_font_size": 24,
+            "column_text_size": 16,
+            "custom_icon_color": "#000000",
+            "icon_heading_color": "#000000",
+            "icon_bolded_heading_color": "#000000",
+            "column_text_color": "#000000",
+            "column_text_highlighted_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "column_CGfRnb",
+        "column_wVLFHK",
+        "column_EqjGVG",
+        "column_cnahQ4"
+      ],
+      "settings": {
+        "title": "",
+        "text": "",
+        "heading_size": 40,
+        "heading_mob_size": 28,
+        "body_size": 16,
+        "columns_desktop": 4,
+        "padding_horizontal_desktop": 50,
+        "columns_mobile": "2",
+        "icon_size": "small",
+        "swipe_on_mobile": false,
+        "heading_color": "#000000",
+        "bolded_heading_color": "#000000",
+        "body_color": "#000000",
+        "bolded_body_color": "#000000",
+        "background_style": "none",
+        "card_color_scheme": "accent-2",
+        "color_scheme": "accent-2",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "comparison_table_9YADnf": {
+      "type": "comparison-table",
+      "blocks": {
+        "row_g3g8dA": {
+          "type": "row",
+          "settings": {
+            "benefit": "360° Adjustability",
+            "us": true,
+            "others": false,
+            "feature_text_color": "#383838",
+            "heading_highlighted_color": "#383838"
+          }
+        },
+        "row_W7cFtB": {
+          "type": "row",
+          "settings": {
+            "benefit": "Strong Magnetic Grip",
+            "us": true,
+            "others": false,
+            "feature_text_color": "#383838",
+            "heading_highlighted_color": "#383838"
+          }
+        },
+        "row_jqPTd4": {
+          "type": "row",
+          "settings": {
+            "benefit": "Compact & Portable",
+            "us": true,
+            "others": false,
+            "feature_text_color": "#383838",
+            "heading_highlighted_color": "#383838"
+          }
+        },
+        "row_HgY7E8": {
+          "type": "row",
+          "settings": {
+            "benefit": "Robust Suction Power",
+            "us": true,
+            "others": false,
+            "feature_text_color": "#383838",
+            "heading_highlighted_color": "#383838"
+          }
+        },
+        "row_rcVB8V": {
+          "type": "row",
+          "settings": {
+            "benefit": "Sleek Design",
+            "us": true,
+            "others": false,
+            "feature_text_color": "#383838",
+            "heading_highlighted_color": "#383838"
+          }
+        }
+      },
+      "block_order": [
+        "row_g3g8dA",
+        "row_W7cFtB",
+        "row_jqPTd4",
+        "row_HgY7E8",
+        "row_rcVB8V"
+      ],
+      "settings": {
+        "content_heading": "Why Choose Us?",
+        "body_content": "<p> Discover unparalleled convenience and innovation that transforms your mobile experience with stability, style, and effortless access, setting us apart in a crowded market and simplifying your busy life. </p>",
+        "button_label": "",
+        "link": "",
+        "us_label": "",
+        "others_label": "Others",
+        "content_alignment": "center",
+        "layout_desktop": "table_second",
+        "layout_mobile": "table_second",
+        "heading_size": 35,
+        "heading_mob_size": 25,
+        "body_size": 16,
+        "logo_width": 90,
+        "mobile_logo_width": 60,
+        "benefits_desktop_size": 16,
+        "benefits_mobile_size": 14,
+        "bold_features_text": false,
+        "heading_color": "#000000",
+        "bolded_heading_color": "#000000",
+        "body_color": "#757575",
+        "bolded_body_color": "#757575",
+        "table_border_color": "#d6d6d6",
+        "features_background_color": "#eaeaea",
+        "self_cells_background_color": "accent-2",
+        "icon_cells_background_color": "#eaeaea",
+        "cell_headers_text_color": "#1e1e1e",
+        "checkmark_color": "#4bb82c",
+        "x_color": "#da6262",
+        "color_scheme": "accent-1",
+        "section_padding_top_desktop": 36,
+        "section_padding_bottom_desktop": 24
+      }
+    },
+    "animated_pulsing_6Nxg9A": {
+      "type": "animated_pulsing",
+      "settings": {
+        "animation_divider_size": "80px",
+        "color_scheme": "accent-3",
+        "glow_animation_intensity": "normal",
+        "glow_animation_speed": 3.5,
+        "glow_animation_flip": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "image_with_text_Kk3rrW": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/S1b8280c4737546af8c8cece2ced0fcb4W_f3459c6b-1cc5-487f-b0af-7f6b5ae5b14a.webp",
+        "heading": "Enhance Your Daily Convenience Today",
+        "text": "<p>Juggling multiple responsibilities often leaves you feeling overwhelmed and distracted. Experience seamless access to your phone, ensuring you're always in control with complete hands-free convenience.<br /><br /><p>✔ <em>Stay connected effortlessly</em></p><p>✔ <em>Navigate without distractions</em></p><p>✔ <em>Compact and portable design</em></p></p>",
+        "layout": "text_first",
+        "height": "adapt",
+        "desktop_content_alignment": "left",
+        "desktop_image_width": "medium",
+        "desktop_font_size": 35,
+        "mobile_font_size": 25,
+        "font_size": 16,
+        "heading_color": "#ffffff",
+        "heading_highlighted_color": "#000000",
+        "body_color": "#ffffff",
+        "body_highlighted_color": "#000000",
+        "section_color_scheme": "accent-3",
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    },
+    "animated_pulsing_KUTnPD": {
+      "type": "animated_pulsing",
+      "settings": {
+        "animation_divider_size": "80px",
+        "color_scheme": "accent-3",
+        "glow_animation_intensity": "subtle",
+        "glow_animation_speed": 2.5,
+        "glow_animation_flip": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "testimonials_2_nHX7mT": {
+      "type": "testimonials-2",
+      "blocks": {
+        "slide_AAdf8g": {
+          "type": "slide",
+          "settings": {
+            "review_heading": "Incredible convenience!",
+            "review_text": "This phone holder has transformed my driving experience! I can navigate and take calls hands-free, which makes my busy life so much easier and safer for my kids.",
+            "review_name": "Emily T.",
+            "num_stars": 5,
+            "review_heading_color": "#000000",
+            "review_bolded_heading_color": "#000000",
+            "review_body_color": "#000000",
+            "review_bolded_body_color": "#000000",
+            "author_name_color": "#000000"
+          }
+        },
+        "slide_EWrtgY": {
+          "type": "slide",
+          "settings": {
+            "review_heading": "A game changer!",
+            "review_text": "Finally, a phone holder that works! The magnetic grip is strong and it fits perfectly in my car. I love how it rotates for easy viewing during video calls on the go!",
+            "review_name": "Michael R.",
+            "num_stars": 5,
+            "review_heading_color": "#000000",
+            "review_bolded_heading_color": "#000000",
+            "review_body_color": "#000000",
+            "review_bolded_body_color": "#000000",
+            "author_name_color": "#000000"
+          }
+        },
+        "slide_LJQ46H": {
+          "type": "slide",
+          "settings": {
+            "review_heading": "Must-have gadget!",
+            "review_text": "I carry this wherever I go! Lightweight and foldable, it fits right in my bag. It keeps my phone accessible while working and helps organize my chaotic life. Total win!",
+            "review_name": "Sarah L.",
+            "num_stars": 5,
+            "review_heading_color": "#000000",
+            "review_bolded_heading_color": "#000000",
+            "review_body_color": "#000000",
+            "review_bolded_body_color": "#000000",
+            "author_name_color": "#000000"
+          }
+        },
+        "slide_7jPyzQ": {
+          "type": "slide",
+          "settings": {
+            "review_heading": "So reliable!",
+            "review_text": "I've tried many phone holders, but this one exceeds expectations! Stays in place even on bumpy roads. It's the perfect companion for my busy schedule—it’s simply fantastic!",
+            "review_name": "David K.",
+            "num_stars": 5,
+            "review_heading_color": "#000000",
+            "review_bolded_heading_color": "#000000",
+            "review_body_color": "#000000",
+            "review_bolded_body_color": "#000000",
+            "author_name_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "slide_AAdf8g",
+        "slide_EWrtgY",
+        "slide_LJQ46H",
+        "slide_7jPyzQ"
+      ],
+      "settings": {
+        "section_heading": "What Our Customers Say",
+        "show_overall_rating": true,
+        "overall_rating_value": 4.8,
+        "star_size": 25,
+        "rating_font_size": 17,
+        "review_star_size": 17,
+        "review_slide_text_size": 15,
+        "sliders_per_view": 3,
+        "show_navigation_buttons": true,
+        "slide_box_shadow": true,
+        "star_color_scheme": "accent-3",
+        "slide_background_color": "#ffffff",
+        "left_right_icon_color": "#000000",
+        "heading_color": "#000000",
+        "bolded_heading_color": "#000000",
+        "color_scheme": "accent-1",
+        "section_padding_top": 24,
+        "section_padding_bottom": 24
+      }
+    },
+    "animated_stars_QP94NR": {
+      "type": "animated_stars",
+      "settings": {
+        "animation_divider_size": "50px",
+        "star_animation_color": "#ffffff",
+        "star_animation_intensity": "normal",
+        "star_animation_speed": 4,
+        "star_animation_flip_y": false,
+        "star_animation_flip_x": false,
+        "star_animation_bg_color_scheme": "accent-3",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "horizontal_scrolling_text_fJdCbt": {
+      "type": "horizontal-scrolling-text",
+      "blocks": {
+        "text_irWjbK": {
+          "type": "text",
+          "settings": {
+            "title": "Risk-Free Guarantee"
+          }
+        },
+        "text_3RYBPt": {
+          "type": "text",
+          "settings": {
+            "title": "Effortless Hands-Free"
+          }
+        },
+        "text_JtBpQC": {
+          "type": "text",
+          "settings": {
+            "title": "Stay Organized On-the-Go"
+          }
+        },
+        "text_w3Uzpi": {
+          "type": "text",
+          "settings": {
+            "title": "Peaceful Driving Experience"
+          }
+        }
+      },
+      "block_order": [
+        "text_irWjbK",
+        "text_3RYBPt",
+        "text_JtBpQC",
+        "text_w3Uzpi"
+      ],
+      "settings": {
+        "text_size": "1.75",
+        "text_spacing": 3.5,
+        "speed": 1,
+        "text_color": "#ffffff",
+        "highlighted_text_color": "#ffffff",
+        "color_scheme": "accent-3",
+        "padding_top": 4,
+        "padding_bottom": 4
+      }
+    },
+    "animated_stars_3yhcD6": {
+      "type": "animated_stars",
+      "settings": {
+        "animation_divider_size": "50px",
+        "star_animation_color": "#ffffff",
+        "star_animation_intensity": "normal",
+        "star_animation_speed": 4,
+        "star_animation_flip_y": false,
+        "star_animation_flip_x": false,
+        "star_animation_bg_color_scheme": "accent-3",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "key_features_DyQXbd": {
+      "type": "key-features",
+      "settings": {
+        "main_headings": "Master Your Day, Effortlessly Stay Connected",
+        "center_image": "shopify://shop_images/S6877a2d992cc4ca9b0a0c1c60aa1b8d7t_6ee0f195-c0a0-4ad1-a0c3-a17d242de13e.webp",
+        "list_text1": "360° Adjustable Viewing",
+        "icon_list-img1": "e031",
+        "list_layout_1": "column",
+        "custom_icon1_size": 30,
+        "list_text2": "Strong Magnetic Hold",
+        "icon_list-img2": "e031",
+        "list_layout_2": "column",
+        "custom_icon2_size": 30,
+        "list_text3": "Compact & Portable Design",
+        "icon_list-img3": "e031",
+        "list_layout_3": "column",
+        "custom_icon3_size": 30,
+        "list_text4": "Robust Suction Cup Base",
+        "icon_list-img4": "e031",
+        "list_layout_4": "column",
+        "custom_icon4_size": 30,
+        "heading_size": 35,
+        "heading_mob_size": 25,
+        "body_size": 16,
+        "heading_color": "#000000",
+        "heading_lighlighted_color": "#000000",
+        "body_color": "#000000",
+        "body_highlighted_color": "#000000",
+        "icon_color": "#000000",
+        "card_color_scheme": "accent-2",
+        "color_scheme": "accent-1",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "borders_64NhhX": {
+      "type": "borders",
+      "settings": {
+        "shape": "curved",
+        "border_size": "60",
+        "flip_horizontal": false,
+        "flip_vertical": false,
+        "shape_color": "base-accent-3",
+        "enable_custom_shape_color": false,
+        "custom_shape_color": "",
+        "background_color": "base-accent-1",
+        "padding_top": 10,
+        "padding_bottom": 10
+      }
+    },
+    "image_with_text_UL996X": {
+      "type": "image-with-text",
+      "settings": {
+        "heading": "Our 30-Day Risk-Free Guarantee",
+        "text": "<p>Try it risk-free for 30 days—if you're not completely satisfied, simply return it for a full refund, no questions asked. Your peace of mind is our priority!</p>",
+        "layout": "image_first",
+        "height": "adapt",
+        "desktop_content_alignment": "center",
+        "desktop_image_width": "medium",
+        "desktop_font_size": 35,
+        "mobile_font_size": 25,
+        "font_size": 16,
+        "heading_color": "#ffffff",
+        "heading_highlighted_color": "#000000",
+        "body_color": "#ffffff",
+        "body_highlighted_color": "#000000",
+        "section_color_scheme": "accent-3",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "borders_RFA3ND": {
+      "type": "borders",
+      "settings": {
+        "shape": "curved",
+        "border_size": "60",
+        "flip_horizontal": true,
+        "flip_vertical": true,
+        "shape_color": "base-accent-3",
+        "enable_custom_shape_color": false,
+        "custom_shape_color": "",
+        "background_color": "base-accent-2",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "collapsible_content_Nf9Rhk": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_qW4UHd": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How does the magnetic phone holder stay securely attached?",
+            "row_content": "<p>The innovative holder utilizes advanced magnetic technology combined with a robust suction cup base, ensuring a strong bond with any flat surface. This reliable setup keeps your phone firmly in place, no matter the bumps in the road or your dynamic lifestyle.</p>",
+            "show_custom_icon": true,
+            "icon": "e887",
+            "heading_color": "#383838",
+            "heading_highlighted_color": "#383838",
+            "body_color": "#302f2f",
+            "body_highlighted_color": "#302f2f"
+          }
+        },
+        "collapsible_row_DfEV3X": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is this phone holder suitable for all smartphone sizes?",
+            "row_content": "<p>Absolutely! Our holder is designed to accommodate a wide range of smartphone sizes, ensuring a snug fit without compromising stability. You can confidently use it for your device, knowing it will hold securely during every twist and turn.</p>",
+            "show_custom_icon": true,
+            "icon": "e887",
+            "heading_color": "#383838",
+            "heading_highlighted_color": "#383838",
+            "body_color": "#302f2f",
+            "body_highlighted_color": "#302f2f"
+          }
+        },
+        "collapsible_row_t3hVnQ": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How portable is this product?",
+            "row_content": "<p>Incredibly portable! The compact, foldable design fits easily in your pocket or bag, making it the perfect travel companion. Whether you're on the go for work or leisure, this holder seamlessly adapts to your lifestyle without adding bulk.</p>",
+            "show_custom_icon": true,
+            "icon": "e887",
+            "heading_color": "#383838",
+            "heading_highlighted_color": "#383838",
+            "body_color": "#302f2f",
+            "body_highlighted_color": "#302f2f"
+          }
+        },
+        "collapsible_row_fFcVQr": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I adjust the viewing angle of my phone?",
+            "row_content": "<p>Yes! With its 360° adjustable design, you can effortlessly rotate your phone to any angle needed. Whether you're watching a video, making a call, or reading a message, it provides optimal viewing for all occasions.</p>",
+            "show_custom_icon": true,
+            "icon": "e887",
+            "heading_color": "#383838",
+            "heading_highlighted_color": "#383838",
+            "body_color": "#302f2f",
+            "body_highlighted_color": "#302f2f"
+          }
+        },
+        "collapsible_row_fFcVQq": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Will the suction cup work on all surfaces?",
+            "row_content": "<p>The suction cup is designed to adhere firmly to any flat, smooth surface, including car dashboards, desks, and countertops. Just ensure the surface is clean for the best grip—then enjoy hands-free access wherever life takes you!</p>",
+            "show_custom_icon": true,
+            "icon": "e887",
+            "heading_color": "#383838",
+            "heading_highlighted_color": "#383838",
+            "body_color": "#302f2f",
+            "body_highlighted_color": "#302f2f"
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_qW4UHd",
+        "collapsible_row_DfEV3X",
+        "collapsible_row_t3hVnQ",
+        "collapsible_row_fFcVQr",
+        "collapsible_row_fFcVQq"
+      ],
+      "settings": {
+        "heading": "Questions? We've Got You Covered",
+        "desktop_layout": "image_first",
+        "image_ratio": "adapt",
+        "heading_alignment": "center",
+        "font_size": 35,
+        "mob_font_size": 25,
+        "layout": "none",
+        "bold_row_title": false,
+        "heading_color": "#383838",
+        "heading_highlighted_color": "#383838",
+        "color_scheme": "accent-2",
+        "row_container_bg_color_scheme": "#ffffff",
+        "icon_color": "#000000",
+        "arrow_color": "#000000",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "horizontal_scrolling_text_mgft6H",
+    "image_with_text_Yq9V8p",
+    "feature_icons_DUbgp7",
+    "borders_3WVyHf",
+    "scrolling_images_887gyX",
+    "rich_text_rPfaL7",
+    "multicolumn_6zA7tw",
+    "borders_bwrzjJ",
+    "reasons_P9QeL9",
+    "feature_icons_FMhHHz",
+    "comparison_table_9YADnf",
+    "animated_pulsing_6Nxg9A",
+    "image_with_text_Kk3rrW",
+    "animated_pulsing_KUTnPD",
+    "testimonials_2_nHX7mT",
+    "animated_stars_QP94NR",
+    "horizontal_scrolling_text_fJdCbt",
+    "animated_stars_3yhcD6",
+    "key_features_DyQXbd",
+    "borders_64NhhX",
+    "image_with_text_UL996X",
+    "borders_RFA3ND",
+    "collapsible_content_Nf9Rhk"
+  ]
+}

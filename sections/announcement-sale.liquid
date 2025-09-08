@@ -1,0 +1,167 @@
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'announcement_sale' -%}
+      <div class="announcement-bar announcement-sale-bar color-{{ block.settings.color_scheme }} gradient" role="region" aria-label="{{ 'sections.header.announcement' | t }}" {{ block.shopify_attributes }}>
+        <div class="grid announcement-save-timer-header">
+          <p style="color: #fff" class="announcement-bar__message center h5">
+            <span style="color: {{ block.settings.text_color }}">{{ block.settings.text }}</span>
+            <div class="image-grid">
+              <div class="image-row" style="background-color: {{ block.settings.timer_background }}">
+                <a class="image-placeholder announcement-sale-hours" style="color: {{ block.settings.timer_color }}">{{ block.settings.hours }}</a>
+              </div>
+              <div class="image-row1">
+                <span>:</span>
+              </div>
+              <div class="image-row" style="background-color: {{ block.settings.timer_background }}">
+                <a class="a announcement-sale-minutes" style="color: {{ block.settings.timer_color }}">{{ block.settings.minutes }}</a>
+              </div>
+              <div class="image-row1">
+                <span>:</span>
+              </div>
+              <div class="image-row" style="background-color: {{ block.settings.timer_background }}">
+                <a class="a1 announcement-sale-seconds" style="color: {{ block.settings.timer_color }}">{{ block.settings.seconds }}</a>
+              </div>
+            </div>
+          </p>
+        </div>
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+
+<script>
+  function startAnnouncementTimer(elem) {
+    // Retrieve the initial values from the HTML elements
+    var hours = parseInt(elem.querySelector('.announcement-sale-hours').textContent, 10);
+    var minutes = parseInt(elem.querySelector('.announcement-sale-minutes').textContent, 10);
+    var seconds = parseInt(elem.querySelector('.announcement-sale-seconds').textContent, 10);
+
+    // Convert the total time to seconds
+    var totalSeconds = hours * 3600 + minutes * 60 + seconds;
+
+    // Update the timer every second
+    var timerInterval = setInterval(function() {
+      if (totalSeconds <= 0) {
+        clearInterval(timerInterval);
+        elem.querySelector('.announcement-sale-hours').textContent = '00';
+        elem.querySelector('.announcement-sale-minutes').textContent = '00';
+        elem.querySelector('.announcement-sale-seconds').textContent = '00';
+        // Optionally, you can add some action here when the timer ends
+        return;
+      }
+
+      totalSeconds--;
+
+      // Calculate hours, minutes, and seconds
+      var hours = Math.floor(totalSeconds / 3600);
+      var minutes = Math.floor((totalSeconds % 3600) / 60);
+      var seconds = totalSeconds % 60;
+
+      // Display the result in the respective elements
+      elem.querySelector('.announcement-sale-hours').textContent = ('0' + hours).slice(-2);
+      elem.querySelector('.announcement-sale-minutes').textContent = ('0' + minutes).slice(-2);
+      elem.querySelector('.announcement-sale-seconds').textContent = ('0' + seconds).slice(-2);
+    }, 1000);
+  }
+  var saleBars = document.querySelectorAll('.announcement-sale-bar');
+  saleBars.forEach(function(bar) {
+    startAnnouncementTimer(bar);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Announcement Sale bar",
+  "max_blocks": 12,
+  "class": "announcement-sale-bar-section",
+  "blocks": [
+    {
+      "type": "announcement_sale",
+      "name": "Announcement Sale Bar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "SAVE UP TO 50% OFF ENDS IN",
+          "label": "Announcement Sale Bar Text"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "timer_background",
+          "label": "Timer Background Color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "timer_color",
+          "label": "Timer Text Color",
+          "default": "#000000"
+        },
+        {
+          "type": "select",
+          "id": "color_scheme",
+          "options": [
+            {
+              "value": "accent-1",
+              "label": "t:sections.all.colors.accent_1.label"
+            },
+            {
+              "value": "accent-2",
+              "label": "t:sections.all.colors.accent_2.label"
+            },
+            {
+              "value": "accent-3",
+              "label": "t:sections.all.colors.accent_3.label"
+            },
+            {
+              "value": "inverse",
+              "label": "t:sections.all.colors.inverse.label"
+            }
+          ],
+          "default": "accent-3",
+          "label": "t:sections.all.colors.label"
+        },
+        {
+          "type": "range",
+          "id": "hours",
+          "label": "Hours",
+          "step": 1,
+          "min": 0,
+          "max": 23,
+          "default": 23
+        },
+        {
+          "type": "range",
+          "id": "minutes",
+          "label": "Minutes",
+          "step": 1,
+          "min": 0,
+          "max": 59,
+          "default": 59
+        },
+        {
+          "type": "range",
+          "id": "seconds",
+          "label": "Seconds",
+          "step": 1,
+          "min": 0,
+          "max": 59,
+          "default": 59
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "announcement_sale"
+      }
+    ]
+  }
+}
+{% endschema %}

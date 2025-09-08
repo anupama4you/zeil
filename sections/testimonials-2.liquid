@@ -1,0 +1,814 @@
+{%- liquid
+   assign global_heading_size = settings.enable_global_heading_font_size
+   assign global_body_size = settings.enable_global_body_font_size
+   assign global_color = settings.enable_global_color
+-%}
+{%  style  %}
+  #shopify-section-{{ section.id }} .section__customer_review {
+    padding: 5px 0;
+  }
+
+  .sectionMargin{{ section.id }} {
+    margin-top: 0px;
+    margin-bottom: 0px;
+  }
+  .sectionPadding{{ section.id }} {
+    padding-top: {{ section.settings.section_padding_top }}px;
+    padding-bottom: {{ section.settings.section_padding_bottom }}px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  #sectionHeading{{ section.id }} {
+    text-align: center;
+    font-size: {% if global_heading_size %}var(--font-heading-size)!important{% else %}{{ section.settings.heading_font_size }}px!important{% endif %};
+    line-height: {% if global_heading_size %}calc(var(--font-heading-size) + 8px) !important{% else %}{{ section.settings.heading_font_size | plus: 8 }}px{% endif %};
+    color: {% if global_color %}rgb(var(--color-base-heading)) !important{% else %}{{ section.settings.heading_color }} !important{% endif %};
+    --color-highlighted-color: {{ section.settings.bolded_heading_color }};
+    margin-top: 0;
+  }
+
+  @media screen and (max-width: 768px) {
+    #sectionHeading{{ section.id }} {
+      font-size: {% if global_heading_size %}var(--font-heading-mob-size) !important{% else %}{{ section.settings.mobile_heading_font_size }}px!important{% endif %};
+      line-height: {% if global_heading_size %}calc(var(--font-heading-mob-size) + 8px) !important{% else %}{{ section.settings.mobile_heading_font_size | plus: 8 }}px{% endif %};
+    }
+  }
+
+  .overallRatingContainer{{ section.id }} {
+    margin-top: 26px;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .overallRatingText{{ section.id }} {
+    display: flex;
+    align-items: center;
+    font-size: {{ section.settings.rating_font_size }}px;
+    line-height: {{ section.settings.rating_font_size | plus: 8 }}px;
+    color: #000000;
+  }
+
+  .starsOuterContainer{{ section.id }} {
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+  }
+
+  .stars{{ section.id }} {
+    display: flex;
+    align-items: center;
+  }
+
+  .stars{{ section.id }} img {
+    object-fit: cover;
+  }
+
+  .stars{{ section.id }}.heading_stars svg {
+    width: {{ section.settings.star_size }}px;
+    height: {{ section.settings.star_size }}px;
+  }
+
+  .stars{{ section.id }}.heading_stars img {
+    width: {{ section.settings.star_size }}px;
+    height: {{ section.settings.star_size }}px;
+  }
+
+  .stars{{ section.id }}.review_stars svg {
+    width: {{ section.settings.review_star_size }}px;
+    height: {{ section.settings.review_star_size }}px;
+  }
+
+  .stars{{ section.id }}.review_stars img {
+    width: {{ section.settings.review_star_size }}px;
+    height: {{ section.settings.review_star_size }}px;
+  }
+
+  .swiperSliderOuterContainer{{ section.id }} {
+    margin-top: 35px;
+  }
+
+
+  .leftRightButton{{ section.id }} {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #FFFFFF;
+    position: absolute;
+    z-index: 999;
+    border-radius: 100%;
+    transform: translateY(-50%);
+    top: 50%;
+    border: 1px solid rgba(0,0,0,0.15);
+    width: 35px;
+    height: 35px;
+  }
+
+
+  .reviewNameText{{ section.id }} {
+    margin-top: 15px;
+    font-size: 15px;
+    line-height: 25px;
+    color: #000000;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 650;
+  }
+
+
+  #slideHeading{{ section.id }} {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1;
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  #slideText{{ section.id }} {
+    margin-top: 15px;
+    line-height: {{ section.settings.review_slide_text_size |  plus: 10 }}px;
+    color: {% if global_color %}rgb(var(--color-base-text)){% else %}#302F2F{% endif %};
+    font-size: {{ section.settings.review_slide_text_size }}px;
+    text-align: center;
+  }
+  .prevButton{{ section.id }} svg {
+    transform: translateX(1.5%);
+  }
+
+  .nextButton{{ section.id }} svg {
+    transform: translateX(-1.5%);
+  }
+
+  .prevButton{{ section.id }} {
+    left: 2px;
+  }
+
+  .nextButton{{ section.id }} {
+    right: 2px;
+  }
+
+  .prevButton{{ section.id }} svg path,
+  .nextButton{{ section.id }} svg path {
+    fill: {{ section.settings.left_right_icon_color }};
+  }
+
+  .prevButton{{ section.id }},
+  .nextButton{{ section.id }} {
+    {% if section.settings.show_navigation_buttons %}
+    visibility: visible;
+    {% else %}
+    visibility: hidden;
+    {% endif %}
+  }
+  .reviewSlideContainer{{ section.id }}.swiper-slide {
+    opacity: 0.5;
+    transition: opacity 350ms;
+  }
+
+  .reviewSlideContainer{{ section.id }}.swiper-slide-active {
+    transition: opacity 350ms;
+    opacity: 1;
+  }
+
+  .reviewSlideContainer{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px 25px;
+    border-radius: 15px;
+    background-color: {{ section.settings.slide_background_color }};
+    box-sizing: border-box;
+    height: auto;
+    {% if section.settings.slide_box_shadow %}
+    box-shadow: 0px 0px 18px 0px {{ "#595959" | hex_to_rgba: 0.18 }};
+    {% endif %}
+  }
+
+  @media(max-width: 767px) {
+    .reviewSlideContainer{{ section.id }}.swiper-slide-prev {
+      margin-left: -25px;
+    }
+    .reviewSlideContainer{{ section.id }}.swiper-slide-active {
+      margin-left: 25px;
+      margin-right: 25px;
+    }
+
+    .prevButton{{ section.id }} {
+      left: -15px;
+    }
+
+    .nextButton{{ section.id }} {
+      right: -15px;
+    }
+  }
+
+  @media(min-width: 767px) {
+    .prevButton{{ section.id }} {
+      left: -17px;
+    }
+
+    .nextButton{{ section.id }} {
+      right: -17px;
+    }
+
+    .sectionPadding{{ section.id }} {
+      padding-top: {{ section.settings.section_padding_top }}px;
+      padding-bottom: {{ section.settings.section_padding_bottom }}px;
+      padding-left: 0px;
+      padding-right: 0px;
+    }
+
+    .swiperSliderOuterContainer{{ section.id }} {
+      margin-top: 35px;
+      width: 100%;
+      max-width: 95%;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .reviewNameText{{ section.id }} {
+      font-size: 16px;
+      line-height: 26px;
+    }
+
+    .reviewSlideContainer{{ section.id }} {
+      padding: 30px 35px;
+    }
+
+    #slideHeading{{ section.id }} {
+      font-size: 23px;
+      line-height: 1;
+    }
+
+    .prevButton{{ section.id }},
+    .nextButton{{ section.id }} {
+      width: 48px;
+      height: 48px;
+    }
+    .reviewSlideContainer{{ section.id }}.swiper-slide-visible.swiper-slide-prev,    
+    .reviewSlideContainer{{ section.id }}.swiper-slide-visible.swiper-slide-next {
+      transition: opacity 350ms;
+      opacity: 1;
+    }
+
+    .reviewSlideContainer{{ section.id }}.swiper-slide-visible.swiper-slide-prev {
+      transition: opacity 350ms;
+      opacity: 1;
+    }
+
+    .reviewSlideContainer{{ section.id }}.swiper-slide-visible.swiper-slide-prev,
+    .reviewSlideContainer{{ section.id }}.swiper-slide-visible.swiper-slide-next {
+      transition: opacity 350ms;
+      opacity: 1;
+    }
+  }
+{% endstyle %}
+
+<div class="section__customer_review color-{{ section.settings.color_scheme}}">
+  <div
+    class="sectionMargin{{ section.id }} sectionPadding{{ section.id }}"
+    style="overflow: hidden;"
+  >
+    <h2 id="sectionHeading{{ section.id }}" class="title image-with-text__heading">{{ section.settings.section_heading }}</h2>
+    {% if section.settings.show_overall_rating %}
+      <div class="overallRatingContainer{{ section.id }}">
+        <div class="heading_stars stars{{ section.id }}" style="margin-right: 10px;">
+          {% if section.settings.custom_star_icon != blank %}
+            {% assign rating_round = section.settings.overall_rating_value | round %}
+            {% for item in (1..rating_round) %}
+              {{ section.settings.custom_star_icon | image_url: width: 50 | image_tag }}
+            {% endfor %}
+          {% else %}
+            {% assign rating_plus_one = section.settings.overall_rating_value | plus: 1 %}
+            {% for i in (1..5) %}
+              {% if i <= section.settings.overall_rating_value %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                  <path
+                    class="color-{{ section.settings.star_color_scheme }}"
+                    {% if section.settings.star_color_scheme != blank %}
+                      fill="rgb(var(--color-background))"
+                    {% else %}
+                      fill="rgb(var(--color-base-accent-3))"
+                    {% endif %}
+                    d="M9.595 6.252L8 1L6.405 6.252H1l4.373 3.4L3.75 15L8 11.695L12.25 15l-1.623-5.348L15 6.252z" />
+                </svg>
+              {% elsif i >= section.settings.overall_rating_value and i <= rating_plus_one %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                  <path
+                    class="color-{{ section.settings.star_color_scheme }}"
+                    {% if section.settings.star_color_scheme != blank %}
+                      fill="rgb(var(--color-background))"
+                    {% else %}
+                      fill="rgb(var(--color-base-accent-3))"
+                    {% endif %}
+                    d="M6.405 6.252L8 1l1.595 5.252H15l-4.373 3.4L12.25 15L8 11.695L3.75 15l1.623-5.348L1 6.252zM8 10.032l1.915 1.49l-.731-2.41l1.915-1.49H8.732L8 5.214v4.82zm5.652-3.31H9.28z" />
+                </svg>
+              {% else %}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                  <path
+                    class="color-{{ section.settings.star_color_scheme }}"
+                    {% if section.settings.star_color_scheme != blank %}
+                      fill="rgb(var(--color-background))"
+                    {% else %}
+                      fill="rgb(var(--color-base-accent-3))"
+                    {% endif %}
+                    d="M9.595 6.252L8 1L6.405 6.252H1l4.373 3.4L3.75 15L8 11.695L12.25 15l-1.623-5.348L15 6.252zm-7.247.47H6.72L8 2.507L6.72 6.722zm3.537 2.75l-1.307 4.305zm7.767-2.75H9.28zm-8.75.9h2.366L8 5.214l.732 2.41h2.367l-1.915 1.49l.731 2.409L8 10.032l-1.915 1.49l.731-2.41l-1.915-1.49z"/>
+                </svg>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </div>
+        <div class="overallRatingText{{ section.id }}" style="font-weight: 700; padding-top: 5px;">
+          <span>{{ section.settings.overall_rating_value }} / 5</span>
+        </div>
+      </div>
+    {% endif %}
+  
+    <div class="swiperSliderOuterContainer{{ section.id }}">
+      <div class="swiperSliderContainer{{ section.id }} swiper" style="overflow: visible;">
+        <div class="prevButton{{ section.id }}  leftRightButton{{ section.id }}">
+          <svg
+            width="29px"
+            height="29px"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            style="margin-left: -2.5px;"
+          >
+            <g>
+              <path d="M14.001,17.002a1,1,0,0,1-.708-.294l-4.001-4a1,1,0,0,1,0-1.414l4-3.999a1,1,0,1,1,1.415,1.415L11.415,12l3.294,3.293A1,1,0,0,1,14.001,17.002Z"/>
+            </g>
+          </svg>
+        </div>
+        <div class="nextButton{{ section.id }} leftRightButton{{ section.id }}">
+          <svg
+            width="29px"
+            height="29px"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            style="margin-right: -2.5px;"
+          >
+            <g transform="rotate(180, 12, 12)">
+              <path d="M14.001,17.002a1,1,0,0,1-.708-.294l-4.001-4a1,1,0,0,1,0-1.414l4-3.999a1,1,0,1,1,1.415,1.415L11.415,12l3.294,3.293A1,1,0,0,1,14.001,17.002Z"/>
+            </g>
+          </svg>
+        </div>
+  
+        <div class="swiper-wrapper fade-in-child">
+          {% for block in section.blocks %}
+            <div class="reviewSlideContainer{{ section.id }} swiper-slide">
+              <div 
+                id="slideHeading{{ section.id }}"
+                class="slide_review_heading"
+                style="color: {{ block.settings.review_heading_color }}; --color-highlighted-color: {{ block.settings.review_bolded_heading_color }};"
+              >{{ block.settings.review_heading }}</div>
+              
+              <div 
+                id="slideText{{ section.id }}"
+                class="slide_review_body"
+                style="color: {{ block.settings.review_body_color }}; --color-highlighted-color: {{ block.settings.review_bolded_body_color }};"
+              >
+                {{ block.settings.review_text }}
+              </div>
+  
+              <div class="reviewNameText{{ section.id }}" style="color: {{ block.settings.author_name_color }}">{{ block.settings.review_name }}</div>
+  
+              <div class="starsOuterContainer{{ section.id }}">
+                {% if block.settings.num_stars != 0 %}
+                  <div class="review_stars stars{{ section.id }}">
+                    {% if section.settings.custom_star_icon != blank %}
+                      {% assign num_stars_round = block.settings.num_stars | round %}
+                      {% for item in (1..num_stars_round) %}
+                        {{ section.settings.custom_star_icon | image_url: width: 50 | image_tag }}
+                      {% endfor %}
+                    {% else %}
+                      {% assign rating_plus_one = block.settings.num_stars | plus: 1 %}
+                      {% for i in (1..5) %}
+                        {% if i <= block.settings.num_stars %}
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                            <path
+                              class="color-{{ section.settings.star_color_scheme }}"
+                              {% if section.settings.star_color_scheme != blank %}
+                                fill="rgb(var(--color-background))"
+                              {% else %}
+                                fill="rgb(var(--color-base-accent-3))"
+                              {% endif %}
+                              d="M9.595 6.252L8 1L6.405 6.252H1l4.373 3.4L3.75 15L8 11.695L12.25 15l-1.623-5.348L15 6.252z" />
+                          </svg>
+                        {% elsif i >= block.settings.num_stars and i <= rating_plus_one %}
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                            <path
+                              class="color-{{ section.settings.star_color_scheme }}"
+                              {% if section.settings.star_color_scheme != blank %}
+                                fill="rgb(var(--color-background))"
+                              {% else %}
+                                fill="rgb(var(--color-base-accent-3))"
+                              {% endif %}
+                              d="M6.405 6.252L8 1l1.595 5.252H15l-4.373 3.4L12.25 15L8 11.695L3.75 15l1.623-5.348L1 6.252zM8 10.032l1.915 1.49l-.731-2.41l1.915-1.49H8.732L8 5.214v4.82zm5.652-3.31H9.28z" />
+                          </svg>
+                        {% else %}
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                            <path
+                              class="color-{{ section.settings.star_color_scheme }}"
+                              {% if section.settings.star_color_scheme != blank %}
+                                fill="rgb(var(--color-background))"
+                              {% else %}
+                                fill="rgb(var(--color-base-accent-3))"
+                              {% endif %}
+                              d="M9.595 6.252L8 1L6.405 6.252H1l4.373 3.4L3.75 15L8 11.695L12.25 15l-1.623-5.348L15 6.252zm-7.247.47H6.72L8 2.507L6.72 6.722zm3.537 2.75l-1.307 4.305zm7.767-2.75H9.28zm-8.75.9h2.366L8 5.214l.732 2.41h2.367l-1.915 1.49l.731 2.409L8 10.032l-1.915 1.49l.731-2.41l-1.915-1.49z"/>
+                          </svg>
+                        {% endif %}
+                      {% endfor %}
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setupSwiperJs{{ section.id | replace: '-', '' }}() {
+    new Swiper(`.swiperSliderContainer{{ section.id }}`, {
+      watchSlidesProgress: true,
+      navigation: {
+        nextEl: `.nextButton{{ section.id }}`,
+        prevEl: `.prevButton{{ section.id }}`
+      },
+      loop: true,
+      breakpoints: {
+        768: {
+          centeredSlides: true,
+          spaceBetween: 25,
+          slidesPerView: 1
+        },
+        1000: {
+          centeredSlides: true,
+          spaceBetween: 18,
+          slidesPerView: {{section.settings.sliders_per_view}}
+        }
+      }
+    })
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(setupSwiperJs{{ section.id | replace: '-', '' }}, 550);
+  });
+
+  document.addEventListener('shopify:section:unload', setupSwiperJs{{ section.id | replace: '-', '' }});
+  document.addEventListener('shopify:section:load', setupSwiperJs{{ section.id | replace: '-', '' }});
+</script>
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "class": "section animation-section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "section_heading",
+      "label": "Section heading",
+      "default": "Customer Reviews"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overall_rating",
+      "label": "Display rating",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "overall_rating_value",
+      "step": 0.1,
+      "min": 0,
+      "max": 5,
+      "label": "Rating value",
+      "default": 4.8
+    },
+    {
+      "type": "image_picker",
+      "label": "Custom star icon",
+      "id": "custom_star_icon",
+      "info": "Replaces the default stars icon"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Desktop heading size",
+      "min": 20,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_font_size",
+      "label": "Mobile heading size",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "step": 1,
+      "min": 20,
+      "max": 40,
+      "label": "Heading star size",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "rating_font_size",
+      "step": 1,
+      "min": 14,
+      "max": 40,
+      "unit": "px",
+      "label": "Rating value size",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "review_star_size",
+      "step": 1,
+      "min": 10,
+      "max": 30,
+      "label": "Review star size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "review_slide_text_size",
+      "step": 1,
+      "min": 8,
+      "max": 20,
+      "unit": "px",
+      "label": "Review text size",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "sliders_per_view",
+      "label": "Desktop columns",
+      "min": 1,
+      "max": 5,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation_buttons",
+      "label": "Navigation buttons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Styling"
+    },
+    {
+      "type": "checkbox",
+      "id": "slide_box_shadow",
+      "label": "Slide box shadow",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "star_color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "accent-3",
+          "label": "t:sections.all.colors.accent_3.label"
+        },
+        {
+          "value": "custom-color-1",
+          "label": "t:sections.all.colors.custom_color_1.label"
+        },
+        {
+          "value": "custom-color-2",
+          "label": "t:sections.all.colors.custom_color_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "accent-3",
+      "label": "Stars color"
+    },
+    {
+      "type": "color",
+      "label": "Slide background",
+      "id": "slide_background_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "label": "Navigation arrows",
+      "id": "left_right_icon_color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "label": "Heading color",
+      "id": "heading_color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "label": "Bolded heading color",
+      "id": "bolded_heading_color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "accent-3",
+          "label": "t:sections.all.colors.accent_3.label"
+        },
+        {
+          "value": "custom-color-1",
+          "label": "t:sections.all.colors.custom_color_1.label"
+        },
+        {
+          "value": "custom-color-2",
+          "label": "t:sections.all.colors.custom_color_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "accent-3",
+      "label": "Section color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "step": 2,
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 58
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "step": 2,
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 58
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Review slide",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "review_heading",
+          "label": "Heading",
+          "default": "Its worth every penny!"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "review_text",
+          "label": "Body",
+          "default": "Review in male tone"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "review_name",
+          "label": "Author name",
+          "default": "John M."
+        },
+        {
+          "type": "range",
+          "id": "num_stars",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "label": "Number of stars",
+          "default": 5
+        },
+        {
+          "type": "header",
+          "content": "Styling"
+        },
+        {
+          "type": "color",
+          "id": "review_heading_color",
+          "label": "Heading color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "review_bolded_heading_color",
+          "label": "Bolded heading color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "review_body_color",
+          "label": "Body color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "review_bolded_body_color",
+          "label": "Bolded body color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "author_name_color",
+          "label": "Author name color",
+          "default": "#000000"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer reviews",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "review_heading": "Great Product!",
+            "review_text": "I never thought I'd find something better than what I was using before, but this has completely blown me away! It's reliable, well-designed, and priced perfectly. I'm thoroughly impressed with the performance and how easy it is to use.",
+            "review_name": "John"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "review_heading": "Very Satisfied!",
+            "review_text": "I never thought I'd find something better than what I was using before, but this has completely blown me away! It's reliable, well-designed, and priced perfectly. I'm thoroughly impressed with the performance and how easy it is to use.",
+            "review_name": "James"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "review_heading": "In love with it! ❤️",
+            "review_text": "I never thought I'd find something better than what I was using before, but this has completely blown me away! It's reliable, well-designed, and priced perfectly. I'm thoroughly impressed with the performance and how easy it is to use.",
+            "review_name": "Jim"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "review_heading": "A must have!",
+            "review_text": "I never thought I'd find something better than what I was using before, but this has completely blown me away! It's reliable, well-designed, and priced perfectly. I'm thoroughly impressed with the performance and how easy it is to use.",
+            "review_name": "Jared"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

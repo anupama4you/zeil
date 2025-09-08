@@ -1,0 +1,368 @@
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+   assign global_heading_size = settings.enable_global_heading_font_size
+   assign global_body_size = settings.enable_global_body_font_size
+   assign global_color = settings.enable_global_color
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .section__track_order {
+    padding: 5px 0;
+  }
+  
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  
+  #text-{{ section.id }} {
+    font-size: {% if global_body_size %}var(--global-body-text-font-size){% else %}{{ section.settings.body_font_size }}px{% endif %};
+    line-height: {% if global_body_size %}calc(var(--global-body-text-font-size) + 8px){% else %}{{ section.settings.body_font_size | plus: 8 }}px{% endif %};
+    {% if section.settings.body_color != blank %}
+      color: {{ section.settings.body_color }};
+    {% else %} 
+      color: rgba(var(--color-base-text));
+    {%  endif %}
+  }
+  #text-{{ section.id }} strong {
+    color: {{ section.settings.bolded_body_color }}
+  }
+
+  #heading-{{ section.id }}{
+    font-size: {% if global_heading_size %}var(--font-heading-size) !important{% else %}{{ section.settings.heading_size }}px!important{% endif %};
+    line-height: {% if global_heading_size %}calc(var(--font-heading-size) + 8px)!important{% else %}{{ section.settings.heading_size | plus: 8 }}px!important{% endif %};
+    color: {% if global_color %}rgb(var(--color-base-heading)){% else %}{{ section.settings.heading_color }}{% endif %};
+    --color-highlighted-color: {{ section.settings.bolded_heading_color }};
+  }
+
+  @media (max-width: 768px) {
+    #heading-{{ section.id }}{
+      font-size: {% if global_heading_size %}var(--font-heading-mob-size) !important{% else %}{{ section.settings.heading_mob_size }}px!important{% endif %};
+      line-height: {% if global_heading_size %}calc(var(--font-heading-mob-size) + 8px) !important{% else %}{{ section.settings.heading_mob_size | plus: 8 }}px!important{% endif %};
+    }
+  }
+
+  .section-text-{{ section.id }} {
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .tracking-result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+  }
+
+  .tracking-error {
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+    color: #856404;
+  }
+
+  .tracking-success {
+    background-color: #d1e7dd;
+    border-color: #badbcc;
+    color: #0f5132;
+  }
+
+  .tracking-loading {
+    text-align: center;
+    color: #6c757d;
+  }
+
+  .sendle-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #007bff;
+    text-decoration: none;
+  }
+
+  .sendle-link:hover {
+    text-decoration: underline;
+  }
+{%- endstyle -%}
+
+<div class="section__track_order color-{{ section.settings.color_scheme2 }}">
+  <div 
+    class="section-{{ section.id }}-padding" 
+  >
+    <div class="page-width ">
+      <div class="order-tracking-card color-{{ section.settings.color_scheme }}">
+        <div class="order-tracking-form">
+          <div >
+            {%- if section.settings.heading != blank -%}
+              <h2
+                id="heading-{{ section.id }}"
+                class="title title-wrapper--no-top-margin "
+                style="margin-top: 0px; font-size: {{ section.settings.font_size }}px;"
+              >
+                {{ section.settings.heading }}
+              </h2>
+            {%- endif -%}
+            <div
+              id="text-{{ section.id }}"
+              class="body-text section-text-{{ section.id }}"
+            >
+              {{ section.settings.text }}
+            </div>
+          </div>
+          
+          <div style="position: relative; margin-top: 30px;">
+            <div class="field">
+              <input id="tracking-number-input" class="field__input" name="tracking-number" placeholder="Tracking Number">
+              <label class="field__label" for="tracking-number">Tracking Number</label>
+            </div>
+            <div class="contact__button track-button">
+              <button type="button" class="button button--full-width split-slide-button" onclick="trackOrder()">
+                <div class="split-slide-right"></div>
+                <span class="button-text">
+                  {{ section.settings.button_label }}
+                </span>
+              </button>
+            </div>
+          </div>
+          
+          <div style="margin-top: 45px;" id="trackingResults"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function trackSendle(trackingNumber) {
+    const resultsDiv = document.getElementById('trackingResults');
+    resultsDiv.innerHTML = '<div class="tracking-loading">Loading Sendle tracking information...</div>';
+    
+    // Create Sendle tracking result
+    setTimeout(() => {
+      resultsDiv.innerHTML = `
+        <div class="tracking-result tracking-success">
+          <h3>Sendle Tracking: ${trackingNumber}</h3>
+          <p>Your package is being tracked through Sendle's network.</p>
+          <a href="https://track.sendle.com/tracking?ref=${trackingNumber}" target="_blank" class="sendle-link">
+            View detailed tracking on Sendle →
+          </a>
+          <p style="margin-top: 15px; font-size: 14px; color: #6c757d;">
+            For real-time updates and detailed delivery information, click the link above to visit Sendle's official tracking page.
+          </p>
+        </div>
+      `;
+    }, 500);
+  }
+
+  function trackOrder() {
+    const trackingNumber = document.getElementById('tracking-number-input').value.trim();
+    
+    if (!trackingNumber || trackingNumber === '') {
+      alert('Please enter a tracking number');
+      return;
+    }
+
+    // Clear previous results
+    document.getElementById('trackingResults').innerHTML = '';
+
+    // Track with Sendle only
+    trackSendle(trackingNumber);
+  }
+
+  // Legacy function name for compatibility
+  function callTrackingAPI() {
+    trackOrder();
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Track your order",
+  "class": "section animation-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Track your order",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Body",
+      "default": "<p>Enter your Sendle tracking number below to track your order.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Track Order"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop font size",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_mob_size",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile font size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "body_font_size",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Body font size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Styling"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "bolded_heading_color",
+      "label": "Bolded heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "bolded_body_color",
+      "label": "Bolded body color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme2",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "accent-3",
+          "label": "t:sections.all.colors.accent_3.label"
+        },
+        {
+          "value": "custom-color-1",
+          "label": "t:sections.all.colors.custom_color_1.label"
+        },
+        {
+          "value": "custom-color-2",
+          "label": "t:sections.all.colors.custom_color_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "accent-1",
+      "label": "Primary color scheme"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "accent-3",
+          "label": "t:sections.all.colors.accent_3.label"
+        },
+        {
+          "value": "custom-color-1",
+          "label": "t:sections.all.colors.custom_color_1.label"
+        },
+        {
+          "value": "custom-color-2",
+          "label": "t:sections.all.colors.custom_color_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "accent-2",
+      "label": "Secondary color scheme"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Track your order"
+    }
+  ]
+}
+{% endschema %}
